@@ -1,0 +1,91 @@
+# ==============================================================================
+# UmbraBar — Pure Native Rust Desktop Status Bar Configuration
+# Changes are hot-reloaded automatically as soon as you save this file!
+# ==============================================================================
+
+[bar]
+position = "top"                              # "top" or "bottom"
+layout_mode = "island"                        # "island" (3 floating click-through islands) or "bar" (single full-width bar)
+height = 30                                   # Bar height in logical pixels (scales automatically with display DPI)
+margin_x = 8                                  # Horizontal screen margin (px)
+margin_y = 4                                  # Vertical screen margin (px)
+corner_radius = 9.0                           # Island / bar corner radius
+pill_radius = 6.5                             # Module pill corner radius
+module_gap = 5.0                              # Gap between module pills
+island_padding_x = 5.0                        # Horizontal padding inside islands
+island_padding_y = 3.5                        # Vertical padding inside islands
+pill_padding_x = 8.0                          # Horizontal padding inside module pills
+reserve_space = false                         # false = Do not shrink desktop work area; true = Reserve AppBar space & keep all modules visible when maximized
+hide_on_fullscreen = true                     # Automatically hide the bar in fullscreen games, videos, and F11 apps
+clock_only_when_maximized = true              # Switch to compact mode when a window is maximized while reserve_space = false
+maximized_modules = ["clock", "show_desktop"] # Modules kept visible in compact maximized mode
+run_at_startup = false                        # true = Launch automatically at Windows sign-in (also toggleable from the right-click menu)
+taskbar_mode = "normal"                       # Windows Taskbar behavior: "normal", "auto_hide", or "hidden" (restored automatically on exit)
+always_on_top = true                          # Keep the bar always on top
+monitor = 0                                   # Monitor index: 0 = Primary monitor, 1 = Secondary monitor, etc.
+refresh_ms = 1000                             # System metrics polling interval (milliseconds)
+
+[font]
+family = "Segoe UI"
+mono_family = "Cascadia Mono"
+icon_family = "Segoe Fluent Icons"
+size = 12.0
+weight = "semibold"                           # "regular", "medium", "semibold", or "bold"
+
+[layout]
+# Available modules:
+# "workspaces", "active_window", "media", "network", "bluetooth", "cpu", "memory", "battery", "volume", "show_desktop", "keyboard", "clock"
+left   = ["workspaces", "active_window"]
+center = ["clock"]
+right  = ["network", "bluetooth", "cpu", "memory", "battery", "volume", "show_desktop"]
+
+[theme]
+# Built-in presets: "catppuccin-mocha", "tokyo-night", "nord", "gruvbox-dark", "cyberpunk", "fluent-light"
+preset = "catppuccin-mocha"
+
+[theme.colors]
+# Optional custom HEX color overrides (#RRGGBB or #RRGGBBAA):
+# bar_bg = "#1E1E2EE8"
+# bar_border = "#585B708C"
+# pill_bg = "#313244D8"
+# text_primary = "#CDD6F4"
+# accent = "#89B4FA"
+
+[modules.workspaces]
+wm_mode = "auto"                              # "auto" (GlazeWM -> Komorebi -> Windows Virtual Desktops), "glazewm", "komorebi", "windows"
+glazewm_ws_url = "ws://127.0.0.1:6123"
+show_wm_badge = true
+show_task_view_button = true
+show_new_desktop_button = true
+
+[modules.active_window]
+max_chars = 30
+show_process_name = true
+empty_text = "Masaüstü"
+
+[modules.network]
+show_upload = true
+hide_when_offline = false
+
+[modules.cpu]
+warn_threshold = 70.0
+crit_threshold = 90.0
+
+[modules.memory]
+format = "both"                               # "percent" (42%), "gb" (13.4G), or "both" (13.4G 42%)
+warn_threshold = 75.0
+crit_threshold = 90.0
+
+[modules.battery]
+hide_on_desktop = true                        # Automatically hide on desktop PCs without a battery
+
+[modules.volume]
+step = 5                                      # Mouse wheel volume adjustment step (%)
+
+[modules.show_desktop]
+label = ""                                    # Leave empty for a sleek desktop icon, or set custom text (e.g. "Desktop")
+
+[modules.clock]
+# Supported tokens: {day}, {month_short}, {month_long}, {year}, {weekday_short}, {weekday_long}, {hm}, {hms}
+format = "{day} {month_short} {weekday_short}  {hm}"
+alt_format = "{day} {month_long} {year} {weekday_long}  {hms}"
